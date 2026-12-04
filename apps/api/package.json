@@ -1,0 +1,14 @@
+{
+  "name": "@gaas/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "dependencies": {
+    "@gaas/auth": "*",
+    "@gaas/db": "*",
+    "@gaas/shared": "*"
+  }
+}

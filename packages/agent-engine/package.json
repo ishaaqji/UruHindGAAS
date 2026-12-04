@@ -1,0 +1,15 @@
+{
+  "name": "@gaas/agent-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts"
+  },
+  "dependencies": {
+    "@gaas/agent-contracts": "*",
+    "@gaas/gateway": "*",
+    "@gaas/shared": "*"
+  }
+}

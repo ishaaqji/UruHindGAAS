@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.next/
+**/.next/
+coverage/
+
+# Local, disposable infrastructure (portable Postgres bootstrap, data dirs)
+.local/
+
+# Secrets stay out of the repo; only .env.example is committed
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+
+# TypeScript incremental build info (generated)
+*.tsbuildinfo

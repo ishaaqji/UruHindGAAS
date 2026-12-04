@@ -1,0 +1,46 @@
+{
+  "name": "uruhind-gaas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UruHind GAAS — agent execution platform (web, API and worker)",
+  "main": "package.json",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace star-hindis-web",
+    "start": "npm run start --workspace star-hindis-web",
+    "start:web": "npm run start --workspace star-hindis-web",
+    "start:api": "node --import tsx apps/api/src/main.ts",
+    "start:worker": "node --import tsx apps/worker/src/main.ts",
+    "dev": "node --import tsx apps/api/src/main.ts",
+    "worker": "node --import tsx apps/worker/src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "node --import tsx --test --test-concurrency=1 tests/**/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "db:migrate": "node --import tsx packages/db/src/cli.ts",
+    "db:up": "bash scripts/local-postgres.sh up",
+    "db:down": "bash scripts/local-postgres.sh down",
+    "db:status": "bash scripts/local-postgres.sh status"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
+  },
+  "dependencies": {
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1"
+  }
+}
